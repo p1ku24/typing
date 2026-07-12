@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeFlow — Master Typing</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ===== PARTICLE BACKGROUND ===== -->
+<canvas id="particleCanvas"></canvas>
+
+<!-- ===== PAGES ===== -->
+
+<!-- LANDING PAGE -->
+<div id="page-landing" class="page active">
+
+  <!-- NAV -->
+  <nav class="landing-nav">
+    <div class="nav-logo"><span class="logo-icon">⌨</span> TypeFlow</div>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="showPage('page-auth')">Login</button>
+      <button class="btn-primary" onclick="showPage('page-auth')">Get Started</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🚀 Free. No signup required to explore</div>
+      <h1 class="hero-title">Type faster.<br/><span class="gradient-text">Think clearer.</span></h1>
+      <p class="hero-subtitle">Build touch-typing skills through guided lessons, real-time feedback, and daily streaks that keep you coming back.</p>
+      <div class="hero-actions">
+        <button class="btn-primary btn-lg glow-btn" onclick="showPage('page-auth')">Start Typing Free</button>
+        <button class="btn-ghost btn-lg" onclick="scrollToSection('info-section')">Learn More ↓</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill"><strong>10k+</strong> learners</div>
+        <div class="stat-pill"><strong>95%</strong> accuracy improvement</div>
+        <div class="stat-pill"><strong>2×</strong> avg speed gain</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="keyboard-demo">
+        <div class="demo-screen">
+          <div class="demo-text">
+            <span class="demo-correct">asdf jkl;</span><span class="demo-cursor">|</span>
+          </div>
+          <div class="demo-stats">
+            <span>WPM: <strong>67</strong></span>
+            <span>ACC: <strong>98%</strong></span>
+          </div>
+        </div>
+        <div class="mini-keyboard">
+          <div class="mini-row">
+            <div class="mini-key">Q</div><div class="mini-key">W</div><div class="mini-key">E</div><div class="mini-key">R</div><div class="mini-key active-key">T</div><div class="mini-key">Y</div><div class="mini-key">U</div><div class="mini-key">I</div><div class="mini-key">O</div><div class="mini-key">P</div>
+          </div>
+          <div class="mini-row">
+            <div class="mini-key home-key">A</div><div class="mini-key home-key">S</div><div class="mini-key home-key">D</div><div class="mini-key home-key active-key">F</div><div class="mini-key">G</div><div class="mini-key">H</div><div class="mini-key home-key active-key">J</div><div class="mini-key home-key">K</div><div class="mini-key home-key">L</div><div class="mini-key home-key">;</div>
+          </div>
+          <div class="mini-row">
+            <div class="mini-key">Z</div><div class="mini-key">X</div><div class="mini-key">C</div><div class="mini-key">V</div><div class="mini-key">B</div><div class="mini-key">N</div><div class="mini-key">M</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO SECTION -->
+  <section id="info-section" class="info-section">
+    <div class="section-header">
+      <div class="section-eyebrow">Why it matters</div>
+      <h2>Touch typing is a superpower</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">🤔</div>
+        <h3>What is touch typing?</h3>
+        <p>Touch typing means typing without looking at the keyboard. Each finger is assigned specific keys — muscle memory does the rest. It feels slow at first, then it becomes automatic.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">⚡</div>
+        <h3>Why speed matters</h3>
+        <p>The average person types 40 WPM. Proficient touch typists hit 70–100 WPM. That's hours of time saved per week — time better spent on the thinking, not the transcribing.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🧠</div>
+        <h3>Cognitive benefits</h3>
+        <p>When typing becomes effortless, your working memory stays focused on ideas rather than key locations. Writing flows. Coding flows. Everything flows.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📈</div>
+        <h3>Career impact</h3>
+        <p>Knowledge workers type millions of characters per year. A 2× speed improvement is effectively a 2× productivity boost for any text-heavy role.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HAND POSITION GUIDE -->
+  <section class="hand-guide-section">
+    <div class="section-header">
+      <div class="section-eyebrow">The foundation</div>
+      <h2>Home row is home base</h2>
+      <p>Your fingers should always rest here. Every other key is reached from this position and returned to.</p>
+    </div>
+    <div class="hand-guide-visual">
+      <div class="keyboard-diagram">
+        <div class="kd-row">
+          <div class="kd-key dim">Q</div><div class="kd-key dim">W</div><div class="kd-key dim">E</div><div class="kd-key dim">R</div><div class="kd-key dim">T</div><div class="kd-key dim">Y</div><div class="kd-key dim">U</div><div class="kd-key dim">I</div><div class="kd-key dim">O</div><div class="kd-key dim">P</div>
+        </div>
+        <div class="kd-row home-row">
+          <div class="kd-key left-pinky" title="Left Pinky">A<span>LP</span></div>
+          <div class="kd-key left-ring" title="Left Ring">S<span>LR</span></div>
+          <div class="kd-key left-middle" title="Left Middle">D<span>LM</span></div>
+          <div class="kd-key left-index bump-key" title="Left Index">F<span>LI</span></div>
+          <div class="kd-key dim">G</div>
+          <div class="kd-key dim">H</div>
+          <div class="kd-key right-index bump-key" title="Right Index">J<span>RI</span></div>
+          <div class="kd-key right-middle" title="Right Middle">K<span>RM</span></div>
+          <div class="kd-key right-ring" title="Right Ring">L<span>RR</span></div>
+          <div class="kd-key right-pinky" title="Right Pinky">;<span>RP</span></div>
+        </div>
+        <div class="kd-row">
+          <div class="kd-key dim">Z</div><div class="kd-key dim">X</div><div class="kd-key dim">C</div><div class="kd-key dim">V</div><div class="kd-key dim">B</div><div class="kd-key dim">N</div><div class="kd-key dim">M</div>
+        </div>
+        <div class="kd-row">
+          <div class="kd-key space-key dim">SPACE — Both thumbs</div>
+        </div>
+        <div class="finger-legend">
+          <span class="legend-item left-pinky">Left Pinky</span>
+          <span class="legend-item left-ring">Left Ring</span>
+          <span class="legend-item left-middle">Left Middle</span>
+          <span class="legend-item left-index">Left Index</span>
+          <span class="legend-item right-index">Right Index</span>
+          <span class="legend-item right-middle">Right Middle</span>
+          <span class="legend-item right-ring">Right Ring</span>
+          <span class="legend-item right-pinky">Right Pinky</span>
+        </div>
+      </div>
+      <div class="posture-tips">
+        <div class="tip-item">✅ Sit upright, feet flat on floor</div>
+        <div class="tip-item">✅ Elbows at ~90° angle</div>
+        <div class="tip-item">✅ Wrists slightly elevated, not resting</div>
+        <div class="tip-item">✅ Eyes on screen, not keyboard</div>
+        <div class="tip-item">❌ Don't hunch over the keyboard</div>
+        <div class="tip-item">❌ Don't look at your hands</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section">
+    <div class="section-header">
+      <div class="section-eyebrow">Everything you need</div>
+      <h2>Built to help you improve</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>Structured Lessons</h3>
+        <p>Progressive lessons from home row basics to full keyboard mastery.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Speed Tracking</h3>
+        <p>Live WPM counter and historical graphs show your improvement over time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Accuracy Reports</h3>
+        <p>Detailed breakdown of which keys trip you up most — so you can fix them.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔥</div>
+        <h3>Daily Streaks</h3>
+        <p>Build a daily practice habit. Streaks are how skills get cemented.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Progress Analytics</h3>
+        <p>See your WPM trend, accuracy history, and personal bests at a glance.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>Achievements</h3>
+        <p>Unlock badges as you hit milestones. Recognition keeps motivation alive.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="landing-cta">
+    <h2>Ready to type faster?</h2>
+    <p>Join thousands of learners who've doubled their typing speed with TypeFlow.</p>
+    <button class="btn-primary btn-lg glow-btn" onclick="showPage('page-auth')">Create Free Account</button>
+  </section>
+
+  <footer class="landing-footer">
+    <div class="footer-logo"><span class="logo-icon">⌨</span> TypeFlow</div>
+    <p>Built for keyboard learners, by keyboard enthusiasts.</p>
+  </footer>
+</div>
+
+<!-- AUTH PAGE -->
+<div id="page-auth" class="page">
+  <div class="auth-bg">
+    <div class="auth-card">
+      <div class="auth-logo" onclick="showPage('page-landing')"><span class="logo-icon">⌨</span> TypeFlow</div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+        <button class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="login-form" class="auth-form">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="Your password" />
+        </div>
+        <div class="form-row">
+          <label class="checkbox-label"><input type="checkbox" id="remember-me"/> Remember me</label>
+          <a href="#" class="forgot-link" onclick="showForgot()">Forgot password?</a>
+        </div>
+        <div id="login-error" class="form-error hidden"></div>
+        <button class="btn-primary btn-full" onclick="handleLogin()">Login</button>
+        <div class="auth-divider"><span>or continue with</span></div>
+        <div class="social-buttons">
+          <button class="social-btn" onclick="socialLoginUI('Google')"><span>G</span> Google</button>
+          <button class="social-btn" onclick="socialLoginUI('GitHub')"><span>⌥</span> GitHub</button>
+          <button class="social-btn" onclick="socialLoginUI('Microsoft')"><span>⊞</span> Microsoft</button>
+        </div>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div id="signup-form" class="auth-form hidden">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="signup-username" placeholder="Choose a username" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="signup-email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signup-password" placeholder="At least 6 characters" />
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" id="signup-confirm" placeholder="Repeat password" />
+        </div>
+        <div id="signup-error" class="form-error hidden"></div>
+        <button class="btn-primary btn-full" onclick="handleSignup()">Create Account</button>
+        <div class="auth-divider"><span>or continue with</span></div>
+        <div class="social-buttons">
+          <button class="social-btn" onclick="socialLoginUI('Google')"><span>G</span> Google</button>
+          <button class="social-btn" onclick="socialLoginUI('GitHub')"><span>⌥</span> GitHub</button>
+          <button class="social-btn" onclick="socialLoginUI('Microsoft')"><span>⊞</span> Microsoft</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page">
+  <!-- TOP NAV -->
+  <nav class="app-nav">
+    <div class="nav-logo"><span class="logo-icon">⌨</span> TypeFlow</div>
+    <div class="nav-center">
+      <button class="nav-link active" onclick="showPage('page-dashboard')">Dashboard</button>
+      <button class="nav-link" onclick="showPage('page-lessons')">Lessons</button>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn" onclick="toggleSound()" id="sound-btn" title="Sound">🔊</button>
+      <button class="icon-btn" onclick="toggleDark()" id="theme-btn" title="Theme">🌙</button>
+      <div class="avatar-menu" onclick="toggleAvatarMenu()">
+        <div class="avatar" id="user-avatar">U</div>
+        <div class="avatar-dropdown hidden" id="avatar-dropdown">
+          <div class="dropdown-item" id="dropdown-username">Account</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" onclick="handleLogout()">Logout</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-body">
+    <div class="dashboard-welcome">
+      <h1>Good <span id="time-greeting">morning</span>, <span id="welcome-name">Typist</span>! 👋</h1>
+      <p>Keep the streak alive. Practice makes permanent.</p>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- GET STARTED (large) -->
+      <div class="dash-card card-hero" onclick="showPage('page-lessons')">
+        <div class="card-hero-content">
+          <div class="card-hero-icon">⌨️</div>
+          <h2>Start Typing</h2>
+          <p>Jump into a lesson and build your speed</p>
+          <button class="btn-primary">Open Lessons →</button>
+        </div>
+        <div class="card-hero-decoration">🚀</div>
+      </div>
+
+      <!-- STATS CARDS -->
+      <div class="dash-card card-stat">
+        <div class="stat-label">Current WPM</div>
+        <div class="stat-value" id="stat-wpm">—</div>
+        <div class="stat-sub" id="stat-wpm-sub">No sessions yet</div>
+        <div class="stat-bar"><div class="stat-bar-fill" id="wpm-bar" style="width:0%"></div></div>
+      </div>
+
+      <div class="dash-card card-stat">
+        <div class="stat-label">Accuracy</div>
+        <div class="stat-value" id="stat-acc">—</div>
+        <div class="stat-sub" id="stat-acc-sub">No sessions yet</div>
+        <div class="stat-bar"><div class="stat-bar-fill acc" id="acc-bar" style="width:0%"></div></div>
+      </div>
+
+      <div class="dash-card card-stat streak-card">
+        <div class="stat-label">Daily Streak 🔥</div>
+        <div class="stat-value" id="stat-streak">0</div>
+        <div class="stat-sub" id="streak-sub">days</div>
+      </div>
+
+      <div class="dash-card card-stat">
+        <div class="stat-label">Best WPM</div>
+        <div class="stat-value" id="stat-best">—</div>
+        <div class="stat-sub">Personal record</div>
+      </div>
+
+      <div class="dash-card card-stat">
+        <div class="stat-label">Sessions</div>
+        <div class="stat-value" id="stat-sessions">0</div>
+        <div class="stat-sub">Practice sessions</div>
+      </div>
+
+      <div class="dash-card card-stat">
+        <div class="stat-label">Total Time</div>
+        <div class="stat-value" id="stat-time">0m</div>
+        <div class="stat-sub">Time practiced</div>
+      </div>
+
+      <!-- ACHIEVEMENTS -->
+      <div class="dash-card card-achievements">
+        <div class="card-title">Achievements</div>
+        <div class="achievements-grid" id="achievements-grid">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+      <!-- PROGRESS CHART -->
+      <div class="dash-card card-chart">
+        <div class="card-title">WPM Progress</div>
+        <div class="chart-container">
+          <canvas id="progressChart"></canvas>
+          <div id="chart-empty" class="chart-empty">Complete a session to see your progress chart</div>
+        </div>
+      </div>
+
+      <!-- RECENT RESULTS -->
+      <div class="dash-card card-recent">
+        <div class="card-title">Recent Sessions</div>
+        <div id="recent-sessions" class="sessions-list">
+          <div class="empty-state">
+            <div class="empty-icon">📊</div>
+            <p>Your results will appear here after your first session.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- LESSONS PAGE -->
+<div id="page-lessons" class="page">
+  <nav class="app-nav">
+    <div class="nav-logo"><span class="logo-icon">⌨</span> TypeFlow</div>
+    <div class="nav-center">
+      <button class="nav-link" onclick="showPage('page-dashboard')">Dashboard</button>
+      <button class="nav-link active" onclick="showPage('page-lessons')">Lessons</button>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn" onclick="toggleSound()" id="sound-btn2" title="Sound">🔊</button>
+      <button class="icon-btn" onclick="toggleDark()" title="Theme">🌙</button>
+      <div class="avatar" onclick="showPage('page-dashboard')" style="cursor:pointer" id="lessons-avatar">U</div>
+    </div>
+  </nav>
+
+  <div class="lessons-body">
+    <div class="lessons-header">
+      <h1>Typing Lessons</h1>
+      <p>Build from the ground up. Start with home row, master the keyboard.</p>
+    </div>
+
+    <div class="lessons-grid">
+      <div class="lesson-card lesson-available" onclick="openLessonSettings(1)">
+        <div class="lesson-badge">Lesson 1</div>
+        <div class="lesson-icon">🏠</div>
+        <h3>ASDF & JKL; Practice</h3>
+        <p>Master the home row — the foundation of touch typing. 8 keys, infinite possibilities.</p>
+        <div class="lesson-meta">
+          <span class="lesson-status available">Available</span>
+          <span class="lesson-keys">A S D F J K L ;</span>
+        </div>
+      </div>
+
+      <div class="lesson-card lesson-locked">
+        <div class="lesson-badge">Lesson 2</div>
+        <div class="lesson-icon">📝</div>
+        <h3>Home Row Words</h3>
+        <p>Real words using only home row keys. Build speed with meaningful practice.</p>
+        <div class="lesson-meta">
+          <span class="lesson-status coming-soon">Coming Soon</span>
+          <span class="lesson-lock">🔒</span>
+        </div>
+      </div>
+
+      <div class="lesson-card lesson-locked">
+        <div class="lesson-badge">Lesson 3</div>
+        <div class="lesson-icon">⬆️</div>
+        <h3>Top Row Introduction</h3>
+        <p>Expand to Q W E R T Y U I O P. Reach up, come back to home.</p>
+        <div class="lesson-meta">
+          <span class="lesson-status coming-soon">Coming Soon</span>
+          <span class="lesson-lock">🔒</span>
+        </div>
+      </div>
+
+      <div class="lesson-card lesson-locked">
+        <div class="lesson-badge">Lesson 4</div>
+        <div class="lesson-icon">🎯</div>
+        <h3>Mixed Typing Challenge</h3>
+        <p>Full-keyboard challenge. Test everything you've learned.</p>
+        <div class="lesson-meta">
+          <span class="lesson-status coming-soon">Coming Soon</span>
+          <span class="lesson-lock">🔒</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON SETTINGS MODAL -->
+<div id="modal-settings" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Lesson 1 — Settings</h2>
+      <button class="modal-close" onclick="closeModal('modal-settings')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="setting-group">
+        <label>Practice Duration</label>
+        <select id="practice-time">
+          <option value="60">1 Minute</option>
+          <option value="120">2 Minutes</option>
+          <option value="300" selected>5 Minutes</option>
+          <option value="420">7 Minutes</option>
+          <option value="600">10 Minutes</option>
+          <option value="900">15 Minutes</option>
+        </select>
+      </div>
+      <div class="setting-group">
+        <label class="checkbox-label big">
+          <input type="checkbox" id="allow-backspace" checked />
+          <span>Allow Backspace</span>
+        </label>
+        <p class="setting-desc">When enabled, you can delete and fix mistakes.</p>
+      </div>
+      <div class="setting-group">
+        <label class="checkbox-label big">
+          <input type="checkbox" id="show-errors" checked />
+          <span>Show Errors</span>
+        </label>
+        <p class="setting-desc">Highlights wrong characters in red as you type.</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeModal('modal-settings')">Cancel</button>
+      <button class="btn-primary" onclick="startPractice()">Start Practice →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRACTICE PAGE -->
+<div id="page-practice" class="page">
+  <nav class="practice-nav">
+    <div class="nav-logo"><span class="logo-icon">⌨</span> TypeFlow</div>
+    <div class="practice-nav-stats">
+      <div class="live-stat"><span class="live-label">WPM</span><span class="live-val" id="live-wpm">0</span></div>
+      <div class="live-stat"><span class="live-label">ACC</span><span class="live-val" id="live-acc">100%</span></div>
+      <div class="live-stat"><span class="live-label">ERR</span><span class="live-val" id="live-errors">0</span></div>
+    </div>
+    <div class="timer-display">
+      <div class="timer-circle">
+        <span id="timer-text">5:00</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="practice-body">
+    <div class="practice-progress-bar">
+      <div class="practice-progress-fill" id="practice-progress"></div>
+    </div>
+
+    <div class="typing-area">
+      <div class="typing-text-container">
+        <div id="typing-text" class="typing-text"></div>
+      </div>
+      <input type="text" id="typing-input" class="typing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Click here and start typing..." />
+    </div>
+
+    <div class="keyboard-visual" id="keyboard-visual">
+      <!-- Generated by JS -->
+    </div>
+
+    <div class="practice-actions">
+      <button class="btn-ghost" onclick="restartPractice()">↺ Restart</button>
+      <button class="btn-primary" onclick="submitPractice()">Submit →</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS PAGE -->
+<div id="page-results" class="page">
+  <nav class="app-nav">
+    <div class="nav-logo"><span class="logo-icon">⌨</span> TypeFlow</div>
+    <div class="nav-right">
+      <button class="icon-btn" onclick="toggleDark()">🌙</button>
+    </div>
+  </nav>
+
+  <div class="results-body">
+    <div class="results-header">
+      <div class="grade-badge" id="result-grade">A</div>
+      <h1 id="result-title">Great Session!</h1>
+      <p id="result-subtitle">Here's how you did</p>
+    </div>
+
+    <div class="results-grid">
+      <div class="result-card primary-result">
+        <div class="result-val" id="res-wpm">0</div>
+        <div class="result-label">WPM</div>
+      </div>
+      <div class="result-card primary-result">
+        <div class="result-val" id="res-acc">0%</div>
+        <div class="result-label">Accuracy</div>
+      </div>
+      <div class="result-card primary-result">
+        <div class="result-val" id="res-raw">0</div>
+        <div class="result-label">Raw WPM</div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-val sm" id="res-correct">0</div>
+        <div class="result-label">Correct Chars</div>
+      </div>
+      <div class="result-card">
+        <div class="result-val sm" id="res-incorrect">0</div>
+        <div class="result-label">Incorrect Chars</div>
+      </div>
+      <div class="result-card">
+        <div class="result-val sm" id="res-total">0</div>
+        <div class="result-label">Total Typed</div>
+      </div>
+      <div class="result-card">
+        <div class="result-val sm" id="res-time">0s</div>
+        <div class="result-label">Time Used</div>
+      </div>
+      <div class="result-card">
+        <div class="result-val sm" id="res-best">0</div>
+        <div class="result-label">Best WPM</div>
+      </div>
+      <div class="result-card">
+        <div class="result-val sm" id="res-avg">0</div>
+        <div class="result-label">Avg WPM</div>
+      </div>
+      <div class="result-card">
+        <div class="result-val sm" id="res-score">0</div>
+        <div class="result-label">Practice Score</div>
+      </div>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div class="analytics-section">
+      <h2>Session Analytics</h2>
+      <div class="analytics-grid">
+        <div class="analytic-card">
+          <div class="card-title">WPM Over Time</div>
+          <canvas id="wpmChart"></canvas>
+        </div>
+        <div class="analytic-card">
+          <div class="card-title">Weak Key Analysis</div>
+          <div id="weak-keys" class="weak-keys-grid"></div>
+        </div>
+        <div class="analytic-card">
+          <div class="card-title">Keyboard Heatmap</div>
+          <div id="heatmap-container" class="heatmap-container"></div>
+        </div>
+        <div class="analytic-card">
+          <div class="card-title">Improvement Tips</div>
+          <div id="improvement-tips" class="tips-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn-ghost" onclick="showPage('page-dashboard')">← Dashboard</button>
+      <button class="btn-ghost" onclick="retryLesson()">↺ Retry Lesson</button>
+      <button class="btn-primary" onclick="showPage('page-lessons')">Next Lesson →</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden"></div>
+
+<!-- ACHIEVEMENT POPUP -->
+<div id="achievement-popup" class="achievement-popup hidden">
+  <div class="achievement-popup-inner">
+    <div class="ach-icon" id="ach-icon">🏆</div>
+    <div class="ach-text">
+      <div class="ach-title" id="ach-title">Achievement Unlocked!</div>
+      <div class="ach-name" id="ach-name">First Steps</div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
